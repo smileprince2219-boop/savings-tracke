@@ -1,0 +1,335 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f9d58"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Savings"><title>Savings Tracker</title>
+<style>
+:root{--bg:#f2f5f7;--card:#fff;--tx:#18222d;--mu:#6b7785;--pr:#0f9d58;--wa:#f5a524;--er:#e5484d;--bd:#e3e8ec}
+[data-theme=dark]{--bg:#0e141a;--card:#18212a;--tx:#eaf0f5;--mu:#8fa0b0;--bd:#26313c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 8px;position:sticky;top:0;background:var(--bg);z-index:5}
+header div{display:flex;flex-direction:column}header b{font-size:20px}#sv{color:var(--pr);font-size:13px}
+small{color:var(--mu);font-size:13px}.mu{color:var(--mu)}h2{margin:8px 0}h3{margin:18px 0 8px}
+.view{padding:0 14px;animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:10px 0;display:block;animation:in .35s}
+.card small,.card b{display:block}.rw{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px}.rw b,.rw span,.rw small{display:inline}
+.hero{background:linear-gradient(135deg,#0f9d58,#0b7a8c);color:#fff;border-radius:22px;padding:18px;margin:10px 0;animation:in .35s}
+.hero small{color:#e6fff1}.big{font-size:38px;font-weight:800;margin:4px 0}.big2{font-size:30px;font-weight:800;margin:6px 0}.cd{font-weight:600;margin-top:4px}.hero.ed{cursor:pointer}.hero.ed:active{transform:scale(.98)}.eh{float:right;font-size:12px;background:#fff3;padding:4px 10px;border-radius:14px}.seg{display:flex;gap:8px;margin:8px 0}.seg .btn{margin:0;padding:12px;font-size:15px}.seg .btn.off{background:var(--bd);color:var(--tx)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g2 .card b{font-size:19px;margin-top:4px}
+.neg{color:var(--er)}.alert{border-color:var(--er);color:var(--er);font-weight:600}.okc{border-color:var(--pr);color:var(--pr);font-weight:600}
+.pb{height:12px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0}.pb i{display:block;height:100%;background:var(--pr);border-radius:9px;transition:width .8s}
+.pb i.warn{background:var(--wa)}.pb i.bad{background:var(--er)}.pb i.wh{background:#fff}
+.btn{display:block;width:100%;padding:16px;margin:10px 0;border:0;border-radius:16px;background:var(--pr);color:#fff;font:700 17px system-ui;text-align:center;transition:transform .1s}
+.btn:active{transform:scale(.96)}.btn.sec{background:var(--bd);color:var(--tx)}.btn.danger{background:var(--er)}.btn.warnb{background:var(--wa);color:#222}
+.in{width:100%;padding:15px;margin:5px 0;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);font-size:17px}
+.row,.tx,.ch{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:8px 0}.ch{border:0;padding:6px 0;margin:0}
+.fx{flex:1;display:flex;flex-direction:column}.row:active{transform:scale(.98)}
+.dn{width:38px;height:38px;border-radius:50%;background:var(--bd);display:grid;place-items:center;font-weight:800}
+.today{border-color:var(--pr);box-shadow:0 0 0 2px var(--pr) inset}.completed .dn{background:var(--pr);color:#fff}.missed .dn{background:var(--wa)}.upcoming{opacity:.55}
+.chip{font-size:13px;font-weight:700;padding:5px 9px;border-radius:20px;background:var(--bd)}.chip.completed{background:#d6f5e3;color:#0a6b3a}.chip.missed{background:#ffe9c2;color:#8a5a00}.chip.today{background:#d3ecff;color:#0b5a9c}
+.x{background:none;border:0;font-size:20px}.tx>span{font-size:26px}
+.cb{margin:8px 0}.cols{display:flex;gap:3px;align-items:flex-end;height:120px;margin-top:10px}.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.col i{width:100%;background:var(--pr);border-radius:5px 5px 0 0;min-height:2px;transition:height .8s}.col small{font-size:10px}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ac{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:3px;animation:in .4s}.ac span{font-size:30px}.ac.lock{opacity:.5}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:9px 0;font-size:12px;font-weight:600}nav button span{display:block;font-size:24px}nav .on{color:var(--pr)}
+#sheet{position:fixed;inset:0;z-index:10;pointer-events:none}#sheet.open{pointer-events:auto}
+.bd{position:absolute;inset:0;background:#0007}.sh{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom));animation:up .25s}
+@keyframes up{from{transform:translateY(100%)}}
+#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:#222;color:#fff;padding:12px 18px;border-radius:24px;opacity:0;transition:.3s;z-index:20;max-width:90%;text-align:center;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+</style></head><body><header id="hd"></header><main id="app"></main><nav id="nav"></nav><div id="sheet"></div><div id="toast"></div>
+<script>
+// core.js - pure logic, no DOM (testable in Node)
+const TZ='Africa/Nairobi',START_BAL=2398.98;let DAYS=14,START='2026-11-17',END='2026-11-30',TARGET=1500,BASE=(START_BAL-TARGET)/DAYS;
+const setT=s=>{DAYS=s.days>=1?Math.min(365,Math.floor(s.days)):14;START=s.start||'2026-11-17';END=addD(START,DAYS-1);TARGET=s.target>=0?s.target:1500;BASE=(s.startBal-TARGET)/DAYS};
+const CATS={Food:'🍽️',Transport:'🚌',Airtime:'📱',Bills:'💡',Shopping:'🛍️',Fun:'🎮',Other:'📦',Personal:'🧴'};
+const fmtD=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
+const todayKey=(n=new Date())=>fmtD.format(n);               // YYYY-MM-DD in Nairobi time
+const diff=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/864e5);
+const addD=(k,n)=>new Date(Date.parse(k+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+const days=()=>Array.from({length:DAYS},(_,i)=>addD(START,i));
+const dayNo=t=>diff(t,START)+1;                               // <1 before start, >14 after end
+const r2=x=>Math.round(x*100)/100;
+const KSh=n=>(n<0?'-':'')+'KSh '+Math.abs(n).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const daySpent=(s,d)=>r2(s.tx.filter(x=>x.date===d).reduce((a,x)=>a+x.amt,0));
+const status=(s,d,t)=>s.checkins[d]?'Completed':d===t?'Today':d<t?'Missed':'Upcoming';
+const fresh=()=>({v:1,startBal:START_BAL,tx:[],adj:[],target:1500,personal:0,start:'2026-11-17',days:14,checkins:{},ach:{},theme:'auto',nid:1});
+
+function stats(s,t){
+  const spent=r2(s.tx.reduce((a,x)=>a+x.amt,0)),adj=r2((s.adj||[]).reduce((a,x)=>a+x.amt,0)),bal=r2(s.startBal+adj-spent),pTot=Math.max(0,s.personal||0),pUsed=r2(s.tx.filter(x=>x.cat==='Personal').reduce((a,x)=>a+x.amt,0)),pLeft=r2(Math.max(0,pTot-pUsed)),spend=r2(bal-TARGET-pLeft),n=dayNo(t);
+  const left=Math.min(DAYS,Math.max(1,DAYS-n+1)),todaySpent=r2(s.tx.filter(x=>x.date===t&&x.cat!=='Personal').reduce((a,x)=>a+x.amt,0));
+  const limit=Math.max(0,(spend+todaySpent)/left),todayLeft=limit-todaySpent;
+  let ci=0,ns=0,ub=0,best=0,run=0;
+  days().forEach(d=>{if(s.checkins[d]){ci++;run++;best=Math.max(best,run);const x=daySpent(s,d);if(x===0)ns++;else if(x<=BASE)ub++}else run=0});
+  let streak=0,k=s.checkins[t]?t:addD(t,-1);while(s.checkins[k]){streak++;k=addD(k,-1)}
+  const xp=ci*20+ns*30+ub*15+s.tx.length*5+Object.keys(s.ach).length*50;
+  const missed=days().filter(d=>status(s,d,t)==='Missed').length;
+  return{pTot,pUsed,pLeft,spent,bal,spend,n,left,todaySpent,limit,todayLeft,ci,ns,ub,best,streak,xp,lvl:Math.floor(xp/100)+1,tx:s.tx.length,missed};
+}
+const AD=[
+['first','🧾','First Entry','Log your first expense',c=>c.tx>0],
+['ci1','✅','Checked In','Complete 1 daily check-in',c=>c.ci>=1],
+['ns1','🛡️','Zero Day','A day with no spending',c=>c.ns>=1],
+['ns3','🔥','Iron Wallet','3 no-spend days',c=>c.ns>=3],
+['st3','⚡','3-Day Streak','Check in 3 days in a row',c=>c.best>=3],
+['st7','🏅','Week Warrior','7-day streak',c=>c.best>=7],
+['ub3','🎯','Budget Boss','3 days under the daily budget',c=>c.ns+c.ub>=3],
+['safe','💎','Savings Guardian','5 check-ins, savings intact',c=>c.ci>=5&&c.spend>=0],
+['all','👑','Champion','Check in every challenge day, savings intact',c=>c.ci>=DAYS&&c.spend>=0]];
+function unlock(s,t){const c=stats(s,t),out=[];AD.forEach(a=>{if(!s.ach[a[0]]&&a[4](c)){s.ach[a[0]]=t;out.push(a)}});return out}
+if(typeof module!=='undefined')module.exports={todayKey,diff,addD,days,dayNo,stats,status,unlock,fresh,daySpent,TARGET,BASE};
+
+// app.js - UI + IndexedDB persistence
+let S,tab='home',cur=todayKey(),ip=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lbl=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const ICON={Completed:'✅',Today:'📍',Missed:'⚠️',Upcoming:'⏳'};
+
+/* ---------- IndexedDB ---------- */
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('savings-tracker',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const dbGet=async k=>{const d=await idb;return new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
+const dbSet=async(k,v)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})};
+async function save(){
+  unlock(S,cur).forEach(a=>toast(`🏆 ${a[2]} unlocked! +50 XP`));
+  try{await dbSet('state',S);S.saved=Date.now();flash('Saved ✓')}catch(e){toast('⚠️ Could not save! Export a backup.')}
+}
+let ft;function flash(t){const e=$('sv');if(e){e.textContent=t;clearTimeout(ft);ft=setTimeout(()=>e.textContent='',1500)}}
+let tt;function toast(m){const e=$('toast');e.textContent=m;e.className='show';clearTimeout(tt);tt=setTimeout(()=>e.className='',2800)}
+
+/* ---------- Sheets ---------- */
+const openSheet=h=>{$('sheet').innerHTML=`<div class=bd onclick="closeSheet()"></div><div class=sh>${h}</div>`;$('sheet').className='open'};
+const closeSheet=()=>{$('sheet').className=''};
+
+/* ---------- Actions ---------- */
+let bm='add';
+function qs(k){
+  const c=stats(S,cur),p=k==='p';
+  openSheet(`<h2>${p?'🧴 Spend from personal needs':'💸 Spend from spending money'}</h2><p class=mu>Available: <b>${KSh(p?c.pLeft:Math.max(0,c.spend))}</b></p>
+  <input id=q-amt class=in type=number inputmode=decimal step=0.01 min=0 placeholder="Amount (KSh), e.g. 50">
+  ${p?'':`<select id=q-cat class=in>${Object.keys(CATS).filter(x=>x!=='Personal').map(x=>`<option value="${x}">${CATS[x]} ${x}</option>`).join('')}</select>`}
+  <input id=q-note class=in placeholder="Note (optional)">
+  <button class=btn onclick="qsGo('${k}')">Deduct</button>`);
+}
+function qsGo(k){
+  const a=r2(parseFloat($('q-amt').value));if(!(a>0))return toast('Enter an amount');
+  addTx(a,k==='p'?'Personal':$('q-cat').value,cur,$('q-note').value.trim(),()=>render());
+}
+function pnEdit(){
+  const c=stats(S,cur);
+  openSheet(`<h2>🧴 Personal needs</h2><p class=mu>Money you set aside for yourself. It is taken out of Spending money, so your daily budget no longer counts it. When you spend on personal needs, choose the category <b>Personal</b> and it comes out of this fund.</p>
+  <p class=mu>Used so far: <b>${KSh(c.pUsed)}</b> · Left: <b>${KSh(c.pLeft)}</b></p>
+  ${c.pTot>0?`<button class="btn ok" onclick="qs('p')">➖ Spend from personal needs</button>`:''}
+  <input id=p-amt class=in type=number inputmode=decimal step=0.01 min=0 value="${c.pTot||''}" placeholder="Total set aside (KSh), e.g. 400">
+  <button class=btn onclick="pnApply()">Save personal needs</button>`);
+}
+async function pnApply(){
+  const v=r2(parseFloat($('p-amt').value));if(isNaN(v)||v<0)return toast('Enter a valid amount');
+  S.personal=v;await save();closeSheet();toast('Personal needs set to '+KSh(v));render();
+}
+function newChallenge(){
+  openSheet(`<h2>🚀 New challenge</h2><p class=mu>Starts today (${lbl(cur)}). Old expenses and check-ins are cleared; your balance and protected amount are kept.</p>
+  <label class=mu>How many days?</label><input id=n-days class=in type=number inputmode=numeric min=1 max=365 value="${DAYS}" placeholder="e.g. 20, 30, 60">
+  <button class=btn onclick="startNew()">Start challenge</button><button class="btn sec" onclick="closeSheet()">Cancel</button>`);
+}
+async function startNew(){
+  const n=Math.floor(parseFloat($('n-days').value));if(!(n>=1&&n<=365))return toast('Enter days from 1 to 365');
+  const bal=stats(S,cur).bal;
+  S.tx=[];S.adj=[];S.checkins={};S.ach={};S.startBal=bal;S.nid=1;S.start=cur;S.days=n;
+  setT(S);await save();closeSheet();toast(n+'-day challenge started 🚀');go('home');
+}
+async function setDays(v){
+  const n=Math.floor(parseFloat(v));if(!(n>=1&&n<=365))return toast('Enter days from 1 to 365');
+  S.days=n;setT(S);await save();toast('Challenge is now '+n+' days');render();
+}
+async function setStart(v){
+  if(!v)return;S.start=v;setT(S);await save();toast('Start date set: '+lbl(v));render();
+}
+async function clearHist(){
+  if(!confirm('Delete all expenses, check-ins, rewards and balance edits? Your current balance and protected amount are kept.'))return;
+  const bal=stats(S,cur).bal;
+  S.tx=[];S.adj=[];S.checkins={};S.ach={};S.startBal=bal;S.nid=1;
+  setT(S);await save();toast('History deleted ✓');render();
+}
+async function wipeAll(){
+  if(!confirm('Delete EVERYTHING and start from zero? This cannot be undone.'))return;
+  if(!confirm('Are you really sure? Balance will become KSh 0.00 and all data will be erased.'))return;
+  const th=S.theme;S=fresh();S.startBal=0;S.theme=th;
+  setT(S);await save();toast('All data deleted');render();
+}
+function tgEdit(){
+  const c=stats(S,cur);
+  openSheet(`<h2>✏️ Edit protected savings</h2><p class=mu>Currently protecting <b>${KSh(TARGET)}</b>. Spending money = balance minus this amount.</p>
+  <input id=t-amt class=in type=number inputmode=decimal step=0.01 min=0 value="${TARGET}" placeholder="Protected amount (KSh)">
+  <button class=btn onclick="tgApply()">Save protected amount</button>`);
+}
+async function tgApply(){
+  const v=r2(parseFloat($('t-amt').value));if(isNaN(v)||v<0)return toast('Enter a valid amount');
+  S.target=v;setT(S);await save();closeSheet();toast('Protected set to '+KSh(v));render();
+}
+function balEdit(m){
+  if(m)bm=m;const c=stats(S,cur),h=(S.adj||[]).slice().reverse().slice(0,8);
+  openSheet(`<h2>✏️ Edit M-Pesa balance</h2><p class=mu>Current: <b>${KSh(c.bal)}</b></p>
+  <div class=seg><button class="btn ${bm==='add'?'':'off'}" onclick="balEdit('add')">➕ Add</button><button class="btn ${bm==='sub'?'':'off'}" onclick="balEdit('sub')">➖ Reduce</button><button class="btn ${bm==='set'?'':'off'}" onclick="balEdit('set')">🎯 Set</button></div>
+  <input id=b-amt class=in type=number inputmode=decimal step=0.01 min=0 placeholder="${bm==='set'?'New balance (KSh)':'Amount (KSh)'}">
+  <input id=b-note class=in placeholder="Note (optional, e.g. salary, sent to mum)">
+  <button class=btn onclick="balApply()">Save balance</button>
+  ${h.length?`<h3>Recent changes</h3>${h.map(x=>`<div class=tx><span>${x.amt>=0?'➕':'➖'}</span><div class=fx><b>${KSh(x.amt)}</b><small>${lbl(x.date)}${x.note?' · '+esc(x.note):''}</small></div><button class=x onclick="balDel(${x.id})">🗑️</button></div>`).join('')}`:''}`);
+}
+async function balApply(){
+  const v=r2(parseFloat($('b-amt').value));if(isNaN(v)||v<0)return toast('Enter a valid amount');
+  const bal=stats(S,cur).bal;let d=bm==='add'?v:bm==='sub'?-v:r2(v-bal);
+  if(d===0)return toast('No change');
+  S.adj=S.adj||[];S.adj.push({id:S.nid++,amt:d,date:cur,note:$('b-note').value.trim()});
+  await save();closeSheet();toast('Balance now '+KSh(stats(S,cur).bal));render();
+}
+async function balDel(id){S.adj=S.adj.filter(x=>x.id!==id);await save();balEdit();render()}
+const form=d=>`<input id=f-amt class=in type=number inputmode=decimal step=0.01 min=0 placeholder="Amount (KSh)">
+<select id=f-cat class=in>${Object.keys(CATS).map(c=>`<option value="${c}">${CATS[c]} ${c}</option>`).join('')}</select>
+${d?'':`<input id=f-date type=date class=in value="${cur}" min="${START}" max="${cur>START?cur:START}">`}
+<input id=f-note class=in placeholder="Note (optional)"><button class=btn onclick="sub(${d?`'${d}'`:'null'})">➕ Add expense</button>`;
+function sub(d){
+  const a=r2(parseFloat($('f-amt').value));if(!(a>0))return toast('Enter an amount above 0');
+  addTx(a,$('f-cat').value,d||$('f-date').value||cur,$('f-note').value.trim(),()=>d?ci(d):render());
+}
+function addTx(a,cat,date,note,after){
+  const c=stats(S,cur),dip=r2(a-Math.max(c.spend,0)-(cat==='Personal'?c.pLeft:0));
+  const commit=async()=>{S.tx.push({id:S.nid++,amt:a,cat,date,note});await save();closeSheet();toast('Expense saved · +5 XP');after()};
+  window._commit=commit;
+  if(dip>0)openSheet(`<h2>⚠️ Protected savings at risk</h2><p>This ${KSh(a)} expense would use <b>${KSh(dip)}</b> of your protected ${KSh(TARGET)}. Your savings would drop to <b>${KSh(Math.max(0,TARGET-dip))}</b>.</p><button class=btn onclick="closeSheet()">Cancel — keep my savings</button><button class="btn danger" onclick="_commit()">Record anyway</button>`);
+  else commit();
+}
+async function delTx(id,d){if(!confirm('Delete this expense?'))return;S.tx=S.tx.filter(x=>x.id!==id);await save();d?ci(d):render()}
+async function finish(d){
+  const before=stats(S,cur).xp;S.checkins[d]={ts:Date.now(),late:d<cur};await save();closeSheet();
+  toast(`✅ ${lbl(d)} complete! +${stats(S,cur).xp-before} XP`);render();
+}
+const txRow=(x,d)=>`<div class=tx><span>${CATS[x.cat]||'📦'}</span><div class=fx><b>${KSh(x.amt)}</b><small>${x.cat} · ${lbl(x.date)}${x.note?' · '+esc(x.note):''}</small></div><button class=x onclick="delTx(${x.id},${d?`'${d}'`:'null'})">🗑️</button></div>`;
+function ci(d){
+  const tx=S.tx.filter(x=>x.date===d),sp=daySpent(S,d),done=!!S.checkins[d],missed=d<cur&&!done;
+  openSheet(`<h2>${lbl(d)}${missed?' · Missed':done?' · Completed':''}</h2>
+  <p class=mu>${missed?'You missed this day. Review what happened and record it.':done?'Review or add to this day.':'Did you spend money today?'}</p>
+  ${tx.map(x=>txRow(x,d)).join('')||'<p class=mu>No expenses recorded for this day.</p>'}
+  <h3>Record spending</h3>${form(d)}
+  <button class="btn ok" onclick="finish('${d}')">${done?'Update check-in':sp?`Complete day · ${KSh(sp)} spent`:'✅ I spent nothing — complete day'}</button>`);
+}
+function exportB(){
+  const b=new Blob([JSON.stringify({app:'savings-tracker',exported:new Date().toISOString(),state:S},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`savings-backup-${cur}.json`;document.body.appendChild(a);a.click();a.remove();toast('Backup downloaded');
+}
+function textB(){
+  const j=JSON.stringify({app:'savings-tracker',exported:new Date().toISOString(),state:S});
+  openSheet(`<h2>📋 Backup as text</h2><p class=mu>Copy this and save it in Notes/WhatsApp (message yourself).</p>
+  <textarea id=bk class=in rows=5 readonly onclick="this.select()">${esc(j)}</textarea>
+   <button class=btn onclick="copyBk()">📋 Copy backup</button>
+  <h3>Restore from text</h3><textarea id=rs class=in rows=4 placeholder="Paste backup text here"></textarea>
+  <button class="btn warnb" onclick="restoreT()">♻️ Restore</button>`);
+}
+async function copyBk(){const e=$('bk');e.select();try{await navigator.clipboard.writeText(e.value)}catch(x){document.execCommand('copy')}toast('Copied ✓')}
+function restoreT(){
+  try{const j=JSON.parse($('rs').value.trim()),s=j.state||j;if(!Array.isArray(s.tx)||typeof s.checkins!=='object')throw 0;
+    if(!confirm(`Restore backup with ${s.tx.length} expenses? This replaces current data.`))return;
+    S=Object.assign(fresh(),s);setT(S);save().then(()=>{closeSheet();toast('Backup restored ✓');render()})}catch(e){toast('❌ Invalid backup text')}
+}
+function importB(f){
+  if(!f)return;const r=new FileReader();r.onload=async()=>{
+    try{const j=JSON.parse(r.result),s=j.state||j;if(!Array.isArray(s.tx)||typeof s.checkins!=='object')throw 0;
+      if(!confirm(`Restore backup with ${s.tx.length} expenses? This replaces current data.`))return;
+      S=Object.assign(fresh(),s);setT(S);await save();toast('Backup restored ✓');render()}catch(e){toast('❌ Invalid backup file')}};
+  r.readAsText(f);
+}
+function theme(){S.theme=S.theme==='dark'?'light':'dark';applyTheme();save();render()}
+function applyTheme(){const t=S.theme==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):S.theme;document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0e141a':'#0f9d58'}
+const go=t=>{tab=t;render();scrollTo(0,0)};
+const bar=(p,c='')=>`<div class=pb><i class="${c}" style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+
+/* ---------- Views ---------- */
+function home(){
+  const c=stats(S,cur),n=c.n,inCh=n>=1&&n<=DAYS,safe=TARGET>0?Math.min(c.bal,TARGET)/TARGET*100:100;
+  const todayDone=!!S.checkins[cur];
+  return `<div class='hero ed' onclick="balEdit()"><span class=eh>✏️ Edit</span><small>M-Pesa balance</small><div class=big>${KSh(c.bal)}</div><div class=cd id=cd></div><div class=cd style="margin-top:8px;font-size:15px">💸 ${KSh(Math.max(0,c.spend))} free to spend · 🔒 ${KSh(Math.min(c.bal,TARGET))} protected${c.pTot>0?` · 🧴 ${KSh(c.pLeft)} personal`:''}</div></div>
+  <div class=g2><div class=card onclick="tgEdit()" style="cursor:pointer"><small>🔒 Protected <span style="float:right">✏️</span></small><b>${KSh(Math.min(c.bal,TARGET))}</b></div>
+  <div class=card onclick="qs('g')" style="cursor:pointer"><small>💸 Spending money <span style="float:right">➖</span></small><b class="${c.spend<0?'neg':''}">${KSh(c.spend)}</b></div></div>
+  <div class=card onclick="pnEdit()" style="cursor:pointer"><div class=rw><b>🧴 Personal needs</b><span>✏️</span></div>${c.pTot>0?`<div class=big2>${KSh(c.pLeft)}</div><small>left of ${KSh(c.pTot)} set aside · log spending with category “Personal”</small>`:`<small>Tap to set money aside for your personal needs</small>`}</div>
+  <div class=card><div class=rw><b>Savings protected</b><span>${Math.round(Math.max(0,safe))}%</span></div>${bar(safe,safe<100?'warn':'')}
+  <div class=rw><b>Challenge progress</b><span>${c.ci}/${DAYS} days</span></div>${bar(c.ci/DAYS*100)}</div>
+  ${c.spend<0?`<div class="card alert">⚠️ You've dipped into your protected savings by ${KSh(-c.spend)}.</div>`:''}
+  <div class=card><div class=rw><b>📆 Daily budget</b><span>${inCh?`Day ${n} of ${DAYS}`:n<1?'Not started':'Ended'}</span></div>
+  <div class=big2>${KSh(c.limit)}</div><small>recommended limit per day · ${c.left} day${c.left>1?'s':''} left</small>
+  ${bar(c.limit?c.todaySpent/c.limit*100:(c.todaySpent?100:0),c.todayLeft<0?'bad':'')}
+  <div class=rw><span>Spent today ${KSh(c.todaySpent)}</span><b class="${c.todayLeft<0?'neg':''}">${KSh(c.todayLeft)} left</b></div></div>
+  ${inCh?(todayDone?`<div class="card okc">✅ Today's check-in is done. Nice work!</div>`:`<button class=btn onclick="ci('${cur}')">📝 Daily check-in · Day ${n}</button>`):''}
+  ${c.missed?`<button class="btn warnb" onclick="go('days')">⚠️ ${c.missed} missed day${c.missed>1?'s':''} — review</button>`:''}
+  <div class=card><b>🎯 Challenges</b>
+  ${[['No-spend today',inCh&&c.todaySpent===0,todayDone?'🏆':'🕒'],['Stay under today\'s limit',c.todayLeft>=0,'💰'],['3-day streak ('+c.streak+'/3)',c.streak>=3,'🔥']].map(x=>`<div class=ch><span>${x[2]}</span><div class=fx>${x[0]}</div><span>${x[1]?'✔️':'…'}</span></div>`).join('')}</div>
+  <div class=card><div class=rw><b>⭐ Level ${c.lvl}</b><span>${c.xp} XP · 🔥 ${c.streak}-day streak</span></div>${bar(c.xp%100)}</div>`;
+}
+function daysV(){
+  return `<h2>Challenge calendar</h2><p class=mu>${lbl(START)} – ${lbl(END)} · Kenya time (EAT). Days complete only when you check in.</p>`+
+  days().map((d,i)=>{const st=status(S,d,cur),sp=daySpent(S,d),k=st.toLowerCase();
+  return `<div class="row ${k}" ${st==='Upcoming'?'':`onclick="ci('${d}')"`}><div class=dn>${i+1}</div><div class=fx><b>${lbl(d)}</b><small>${st==='Upcoming'?'Upcoming':KSh(sp)+' spent'}</small></div><span class="chip ${k}">${ICON[st]} ${st}</span></div>`}).join('');
+}
+function spendV(){
+  const c=stats(S,cur);
+  return `<h2>Add expense</h2><div class=card>${form(null)}</div>
+  <div class=card><div class=rw><b>Spending money left</b><b class="${c.spend<0?'neg':''}">${KSh(c.spend)}</b></div></div>
+  <h3>All expenses (${S.tx.length})</h3>${[...S.tx].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(x=>txRow(x,null)).join('')||'<p class=mu>No expenses yet. 🎉</p>'}`;
+}
+function reportsV(){
+  const ct={};S.tx.forEach(x=>ct[x.cat]=r2((ct[x.cat]||0)+x.amt));
+  const cats=Object.entries(ct).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...cats.map(x=>x[1]));
+  const ds=days().map(d=>daySpent(S,d)),dm=Math.max(1,...ds);
+  const wk=Array.from({length:Math.ceil(DAYS/7)},(_,w)=>w).map(w=>{const dd=days().slice(w*7,w*7+7);return{n:dd.length,sp:r2(dd.reduce((a,d)=>a+daySpent(S,d),0)),ci:dd.filter(d=>S.checkins[d]).length,ns:dd.filter(d=>S.checkins[d]&&daySpent(S,d)===0).length,r:`${lbl(dd[0])} – ${lbl(dd[dd.length-1])}`}});
+  return `<h2>Reports</h2><div class=card><b>Where your money goes</b>${cats.map(([k,v])=>`<div class=cb><div class=rw><span>${CATS[k]} ${k}</span><b>${KSh(v)}</b></div>${bar(v/mx*100)}</div>`).join('')||'<p class=mu>No spending yet.</p>'}</div>
+  <div class=card><b>Daily spending</b><div class=cols>${ds.map((v,i)=>`<div class=col title="${KSh(v)}"><i style="height:${v/dm*100}%"></i><small>${i+1}</small></div>`).join('')}</div></div>
+  ${wk.map((w,i)=>`<div class=card><div class=rw><b>Week ${i+1}</b><small>${w.r}</small></div><div class=big2>${KSh(w.sp)}</div><small>${w.ci}/${w.n} check-ins · ${w.ns} no-spend days</small></div>`).join('')}`;
+}
+function meV(){
+  const c=stats(S,cur);
+  return `<h2>Rewards</h2><div class=hero><small>Level ${c.lvl}</small><div class=big>${c.xp} XP</div>${bar(c.xp%100,'wh')}<small>🔥 Streak ${c.streak} · Best ${c.best} · No-spend days ${c.ns}</small></div>
+  <div class=ag>${AD.map(a=>{const u=S.ach[a[0]];return `<div class="ac ${u?'':'lock'}"><span>${u?a[1]:'🔒'}</span><b>${a[2]}</b><small>${a[3]}</small></div>`}).join('')}</div>
+  <h3>Settings & backup</h3><div class=card>
+  <button class="btn sec" onclick="theme()">${document.documentElement.dataset.theme==='dark'?'☀️ Switch to light mode':'🌙 Switch to dark mode'}</button>
+  <button class="btn sec" onclick="exportB()">⬇️ Export backup (file)</button>
+  <button class="btn sec" onclick="textB()">📋 Backup / restore as text</button>
+  <label class="btn sec">⬆️ Import backup<input type=file accept=".json,application/json" hidden onchange="importB(this.files[0]);this.value=''"></label>
+  <h3>Challenge dates (Kenya time)</h3>
+  <small class=mu>Today: ${lbl(cur)} · Challenge: ${lbl(START)} – ${lbl(END)}</small>
+  <button class="btn" onclick="newChallenge()">🚀 Start new challenge today</button>
+  <label class=mu>Challenge length (days) — change anytime:</label><input type=number inputmode=numeric min=1 max=365 class=in value="${DAYS}" onchange="setDays(this.value)">
+  <label class=mu>Or pick a start date:</label><input type=date class=in value="${START}" onchange="setStart(this.value)">
+  <h3>Delete data</h3>
+  <button class="btn warnb" onclick="clearHist()">🧹 Delete history (keep balance)</button>
+  <button class="btn danger" onclick="wipeAll()">🗑️ Delete everything</button>
+  ${ip?`<button class=btn onclick="ip.prompt();ip=null;render()">📲 Install app</button>`:''}
+  <small class=mu>Data is stored in IndexedDB on this phone and saved instantly. Export a backup now and then, especially before clearing browser data.</small></div>`;
+}
+const V={home,days:daysV,spend:spendV,stats:reportsV,me:meV};
+function render(){
+  $('app').innerHTML=`<div class=view>${V[tab]()}</div>`;
+  $('nav').innerHTML=[['home','🏠','Home'],['days','📅','Days'],['spend','➕','Spend'],['stats','📊','Stats'],['me','🏆','Me']].map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
+  tick(true);
+}
+
+/* ---------- Clock & countdown (Nairobi time) ---------- */
+function cdText(){
+  const now=Date.now(),st=Date.parse(START+'T00:00:00+03:00'),en=Date.parse(END+'T23:59:59+03:00');
+  const f=ms=>{const s=Math.floor(ms/1000);return `${Math.floor(s/86400)}d ${Math.floor(s%86400/3600)}h ${Math.floor(s%3600/60)}m ${s%60}s`};
+  return now<st?'⏳ Starts in '+f(st-now):now>en?'🏁 Challenge ended':'⏱️ '+f(en-now)+' left';
+}
+function tick(force){
+  const t=todayKey();
+  if(t!==cur&&force!==true){cur=t;render();toast(`🌅 New day! ${dayNo(t)>=1&&dayNo(t)<=DAYS?'Day '+dayNo(t):lbl(t)}`);return}
+  const n=dayNo(cur);
+  $('hd').innerHTML=`<div><b>Savings Challenge</b><small>${new Date().toLocaleString('en-GB',{timeZone:TZ,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${n>=1&&n<=DAYS?'Day '+n+'/'+DAYS:n<1?'Starts soon':'Finished'}</small></div><span id=sv></span>`;
+  const e=$('cd');if(e)e.textContent=cdText();
+}
+
+/* ---------- Boot ---------- */
+(async()=>{
+  try{S=Object.assign(fresh(),await dbGet('state')||{});}catch(e){S=fresh();toast('⚠️ Storage unavailable')}
+  if(!(await dbGet('state').catch(()=>1)))await dbSet('state',S).catch(()=>{});
+  navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
+  setT(S);applyTheme();render();setInterval(()=>tick(),1000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;if(tab==='me')render()});
+  
+})();
+
+</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
