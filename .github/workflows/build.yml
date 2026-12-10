@@ -21,13 +21,19 @@ jobs:
           cp index.html manifest.json icon-192.png icon-512.png www/
           npm init -y
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "Savings" com.savings.tracker --web-dir=www
+          npx cap init "Acorn" com.savings.tracker --web-dir=www
           npx cap add android
           npx cap sync android
+          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${pair%%:*}; s=${pair##*:}
+            convert icon-512.png -resize ${s}x${s} android/app/src/main/res/mipmap-$d/ic_launcher.png
+            cp android/app/src/main/res/mipmap-$d/ic_launcher.png android/app/src/main/res/mipmap-$d/ic_launcher_round.png
+          done
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Savings-APK
+          name: Acorn-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
